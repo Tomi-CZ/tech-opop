@@ -2,7 +2,8 @@
   "config": {
     "abort": {
       "already_configured": "Urządzenie jest już skonfigurowane",
-      "no_modules": "Nie wykryto lub nie dodano żadnych sterowników"
+      "no_modules": "Nie wykryto lub nie dodano żadnych sterowników",
+      "reauth_successful": "Ponowne uwierzytelnienie zakończone sukcesem"
     },
     "error": {
       "cannot_connect": "Nie można się połączyć z Tech API.",
@@ -23,6 +24,14 @@
         "description": "Wybierz sterowniki, które chcesz zintegrować.",
         "data": {
           "controllers": "Sterowniki do zintegrowania"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ponowne uwierzytelnienie",
+        "description": "Logowanie do emodul.eu wygasło. Podaj dane logowania ponownie.",
+        "data": {
+          "password": "Hasło",
+          "username": "Użytkownik"
         }
       }
     }

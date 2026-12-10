@@ -24,7 +24,6 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import assets
 from .const import (
-    CONTROLLER,
     DOMAIN,
     OPENTHERM_CURRENT_TEMP,
     OPENTHERM_CURRENT_TEMP_DHW,
@@ -41,7 +40,6 @@ from .const import (
     TYPE_TEXT,
     TYPE_SW_VERSION,
     TYPE_VALVE,
-    UDID,
     VALUE,
     VALVE_SENSOR_CURRENT_TEMPERATURE,
     VALVE_SENSOR_RETURN_TEMPERATURE,
@@ -61,8 +59,6 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Tech sensor entities for the provided config entry."""
-    controller_udid = config_entry.data[CONTROLLER][UDID]
-    _LOGGER.debug("Setting up sensor entry, controller udid: %s", controller_udid)
 
     coordinator = hass.data[DOMAIN][config_entry.entry_id]
     tiles = coordinator.data.get("tiles", {})

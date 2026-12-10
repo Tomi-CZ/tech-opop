@@ -90,4 +90,5 @@ class MenuNumberEntity(MenuEntity, NumberEntity):
             raise HomeAssistantError(
                 translation_domain="tech_opop", translation_key="during_change"
             )
+        self.coordinator.apply_menu_value(self._menu_key, api_value)
         await self.coordinator.async_request_refresh()

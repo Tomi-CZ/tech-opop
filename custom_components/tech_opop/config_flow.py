@@ -1,5 +1,6 @@
 """Config flow for Tech OPOP integration."""
 
+from collections.abc import Mapping
 import logging
 from types import MappingProxyType
 from typing import Any
@@ -103,6 +104,34 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "unknown"
         return self.async_show_form(step_id="user", data_schema=DATA_SCHEMA, errors=errors)
 
+    async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
+        """Start reauthentication after the stored token was rejected."""
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict[str, str] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the credentials again and store the new token."""
+        errors = {}
+        if user_input is not None:
+            try:
+                info = await validate_input(self.hass, user_input)
+            except TechLoginError:
+                errors["base"] = "invalid_auth"
+            except TechError:
+                errors["base"] = "cannot_connect"
+            except Exception:  # pylint: disable=broad-except
+                _LOGGER.exception("Unexpected exception")
+                errors["base"] = "unknown"
+            else:
+                return self.async_update_reload_and_abort(
+                    self._get_reauth_entry(),
+                    data_updates={USER_ID: info[USER_ID], CONF_TOKEN: info[CONF_TOKEN]},
+                )
+        return self.async_show_form(
+            step_id="reauth_confirm", data_schema=DATA_SCHEMA, errors=errors
+        )
+
     async def async_step_select_controllers(
         self, user_input: dict[str, str] | None = None
     ) -> ConfigFlowResult:
@@ -143,7 +172,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if controller is None:
                 continue
             await self.async_set_unique_id(controller[CONTROLLER][UDID])
-            _LOGGER.debug("Adding config entry for: %s", assets.redact(controller, ["token"]))
+            _LOGGER.debug("Adding config entry for: %s", controller[CONTROLLER][CONF_NAME])
             await self.hass.config_entries.async_add(self._create_config_entry(controller))
 
         first = _find_controller(selected_ids[0])

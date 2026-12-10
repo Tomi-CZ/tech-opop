@@ -2,7 +2,8 @@
   "config": {
     "abort": {
       "already_configured": "Device already configured",
-      "no_modules": "No modules detected or selected"
+      "no_modules": "No modules detected or selected",
+      "reauth_successful": "Reauthentication was successful"
     },
     "error": {
       "cannot_connect": "Cannot connect to Tech API.",
@@ -23,6 +24,14 @@
         "description": "Please select the controllers you want to integrate.",
         "data": {
           "controllers": "Controllers to import"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate",
+        "description": "Your emodul.eu login expired. Please enter your credentials again.",
+        "data": {
+          "password": "Password",
+          "username": "Username"
         }
       }
     }

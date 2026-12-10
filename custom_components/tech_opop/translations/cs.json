@@ -2,7 +2,8 @@
   "config": {
     "abort": {
       "already_configured": "Zařízení již nakonfigurováno",
-      "no_modules": "Nebyly detekovány žádné moduly nebo nebyly vybrány"
+      "no_modules": "Nebyly detekovány žádné moduly nebo nebyly vybrány",
+      "reauth_successful": "Přihlášení bylo úspěšně obnoveno"
     },
     "error": {
       "cannot_connect": "Nelze se připojit k Tech API.",
@@ -23,6 +24,14 @@
         "description": "Vyber ovladače, které chceš integrovat.",
         "data": {
           "controllers": "Ovladače k importu"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Obnovení přihlášení",
+        "description": "Přihlášení k emodul.eu vypršelo. Zadej prosím přihlašovací údaje znovu.",
+        "data": {
+          "password": "Heslo",
+          "username": "Uživatelské jméno"
         }
       }
     }

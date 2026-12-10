@@ -2,7 +2,8 @@
   "config": {
     "abort": {
       "already_configured": "Zariadenie už bolo nakonfigurované",
-      "no_modules": "Neboli nájdené alebo vybrané žiadne moduly"
+      "no_modules": "Neboli nájdené alebo vybrané žiadne moduly",
+      "reauth_successful": "Prihlásenie bolo úspešne obnovené"
     },
     "error": {
       "cannot_connect": "Nie je možné pripojiť sa k Tech API.",
@@ -23,6 +24,14 @@
         "description": "Vyber moduly, ktoré chceš integrovať.",
         "data": {
           "controllers": "Moduly na import"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Obnovenie prihlásenia",
+        "description": "Prihlásenie k emodul.eu vypršalo. Zadaj prosím prihlasovacie údaje znova.",
+        "data": {
+          "password": "Heslo",
+          "username": "Používateľské meno"
         }
       }
     }

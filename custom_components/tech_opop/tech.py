@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -12,6 +13,15 @@ if TYPE_CHECKING:  # pragma: no cover
 from .const import MENU_PIN_KEYS, MENU_TYPES
 
 _LOGGER = logging.getLogger(__name__)
+
+_ACCOUNT_PATH = re.compile(r"users/[^/]+/modules/[^/]+")
+_MENU_PIN = re.compile(r"(/menu/[A-Z]+/\d+):[^/]+")
+
+
+def redact_path(path: str) -> str:
+    """Mask the account id, the module udid and menu PINs in an API path."""
+    path = _ACCOUNT_PATH.sub("users/***/modules/***", path)
+    return _MENU_PIN.sub(r"\1:***", path)
 
 
 class Tech:
@@ -42,7 +52,7 @@ class Tech:
     async def get(self, request_path: str) -> dict[str, Any]:
         """Perform a GET request against the Tech API."""
         url = self.base_url + request_path
-        _LOGGER.debug("GET %s", url)
+        _LOGGER.debug("GET %s", redact_path(url))
         async with self.session.get(url, headers=self.headers) as response:
             if response.status != 200:
                 _LOGGER.warning("Tech API error: %s", response.status)
@@ -52,7 +62,7 @@ class Tech:
     async def post(self, request_path: str, post_data: str) -> dict[str, Any]:
         """Perform a POST request against the Tech API."""
         url = self.base_url + request_path
-        _LOGGER.debug("POST %s", url)
+        _LOGGER.debug("POST %s", redact_path(url))
         async with self.session.post(url, data=post_data, headers=self.headers) as response:
             if response.status != 200:
                 _LOGGER.warning("Tech API error: %s", response.status)
@@ -124,8 +134,8 @@ class Tech:
         cache["menus"] = menu_items
 
         _LOGGER.debug(
-            "module_data %s: %d zones, %d tiles, %d menu items",
-            module_udid, len(cache["zones"]), len(cache["tiles"]), len(cache["menus"]),
+            "module_data: %d zones, %d tiles, %d menu items",
+            len(cache["zones"]), len(cache["tiles"]), len(cache["menus"]),
         )
         return cache
 
@@ -159,7 +169,7 @@ class Tech:
                         if item_id is not None:
                             items.setdefault(f"{menu_type}_{item_id}", element)
                 except TechError:
-                    _LOGGER.debug("Menu path %s unavailable for %s", path, module_udid)
+                    _LOGGER.debug("Menu path %s unavailable", redact_path(path))
         return items
 
     async def set_menu_value(

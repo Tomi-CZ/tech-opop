@@ -15,7 +15,15 @@ Vyvinuto a testováno na kotli **OPOP Biopel mini** s typem kontroléru **ST-581
 - Climate entity reprezentující topné zóny
 - Menu entity (tlačítka, čísla, výběry, přepínače) pro parametry kotle
 - Podpora sekcí menu chráněných PINem (servisní menu, kalibrace podavače) přes options flow
+- Okamžité zobrazení nové hodnoty po zápisu (number, select), nečeká se na další poll
+- Automatické odebrání entit tiles a menu položek, které kotel přestal hlásit (po cca hodině)
+- Obnovení přihlášení (reauth) přes UI při vypršení tokenu
+- Diagnostika ke stažení s maskovaným tokenem, ID účtu, udid a PINy
 - Stabilní `entity_id` odvozené z ID dlaždice/menu a slugu názvu
+
+## Požadavky
+
+- Home Assistant **2024.11.0** nebo novější (HACS nenabídne aktualizaci na starších verzích). Testováno na Home Assistant 2026.12.1.
 
 ## Instalace
 

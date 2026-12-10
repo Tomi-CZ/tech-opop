@@ -100,4 +100,5 @@ class MenuSelectEntity(MenuEntity, SelectEntity):
             raise HomeAssistantError(
                 translation_domain="tech_opop", translation_key="during_change"
             )
+        self.coordinator.apply_menu_value(self._menu_key, value)
         await self.coordinator.async_request_refresh()

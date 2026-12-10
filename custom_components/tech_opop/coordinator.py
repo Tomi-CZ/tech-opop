@@ -46,4 +46,14 @@ class TechCoordinator(DataUpdateCoordinator):
         except TechLoginError as err:
             raise ConfigEntryAuthFailed from err
         except TechError as err:
+            if err.status_code == 401:
+                raise ConfigEntryAuthFailed from err
             raise UpdateFailed(f"Error communicating with API: {err}") from err
+
+    def apply_menu_value(self, menu_key: str, value: int) -> None:
+        """Show a just-written menu value right away instead of waiting for the next poll."""
+        item = (self.data or {}).get("menus", {}).get(menu_key)
+        if item is None:
+            return
+        item.setdefault("params", {})["value"] = value
+        self.async_set_updated_data(self.data)
