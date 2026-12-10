@@ -54,6 +54,9 @@
   "exceptions": {
     "during_change": {
       "message": "Parameter is being updated by the boiler, try again in a moment."
+    },
+    "no_pending_curve": {
+      "message": "No edited heating curve values to send."
     }
   },
   "entity": {
@@ -89,6 +92,9 @@
     "button": {
       "refresh": {
         "name": "Refresh"
+      },
+      "send_heating_curve": {
+        "name": "Send {curve}"
       }
     },
     "switch": {
@@ -105,6 +111,30 @@
       },
       "boiler_indoor": {
         "name": "Room temperature"
+      }
+    }
+  },
+  "services": {
+    "set_heating_curve": {
+      "name": "Set heating curve",
+      "description": "Sets all four points of the heating curve at once. Target any point entity of the curve.",
+      "fields": {
+        "temp_m20": {
+          "name": "Set temperature at -20 °C outdoor",
+          "description": "Set temperature at -20 °C outdoor"
+        },
+        "temp_m10": {
+          "name": "Set temperature at -10 °C outdoor",
+          "description": "Set temperature at -10 °C outdoor"
+        },
+        "temp_0": {
+          "name": "Set temperature at 0 °C outdoor",
+          "description": "Set temperature at 0 °C outdoor"
+        },
+        "temp_p10": {
+          "name": "Set temperature at +10 °C outdoor",
+          "description": "Set temperature at +10 °C outdoor"
+        }
       }
     }
   }

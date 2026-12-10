@@ -24,6 +24,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import assets
 from .const import (
+    MENU_ITEM_TYPE_HEATING_CURVE,
     DOMAIN,
     OPENTHERM_CURRENT_TEMP,
     OPENTHERM_CURRENT_TEMP_DHW,
@@ -47,7 +48,8 @@ from .const import (
     VISIBILITY,
     WORKING_STATUS,
 )
-from .coordinator import TechCoordinator
+from .coordinator import TechCoordinator, sorted_curve_points
+from .menu_entity import MenuEntity
 from .entity import TileEntity
 
 _LOGGER = logging.getLogger(__name__)
@@ -68,6 +70,14 @@ async def async_setup_entry(
         for tile in tiles.values()
         for entity in _build_tile_entities(tile, coordinator, config_entry)
     ]
+
+    menus = coordinator.data.get("menus", {})
+    group_names = assets.build_menu_group_names(menus)
+    entities.extend(
+        HeatingCurveSensor(item, key, coordinator, config_entry, group_names)
+        for key, item in menus.items()
+        if item.get("type") == MENU_ITEM_TYPE_HEATING_CURVE and item.get("access", False)
+    )
 
     async_add_entities(entities, True)
 
@@ -389,3 +399,34 @@ class TileSwVersionSensor(TileSensor, SensorEntity):
         name = params.get("controllerName", "")
         version = params.get("version", "")
         return f"{name} (v.{version})" if version else name
+
+
+class HeatingCurveSensor(MenuEntity, SensorEntity):
+    """Current heating curve, e.g. ``55;50;45;40`` (lowest outdoor temperature first)."""
+
+    _attr_entity_category = None
+    _attr_icon = "mdi:chart-line"
+
+    def __init__(
+        self,
+        item: dict[str, Any],
+        menu_key: str,
+        coordinator: TechCoordinator,
+        config_entry: ConfigEntry,
+        group_names: dict[tuple[str, int], str],
+    ) -> None:
+        """Initialise a heating curve sensor."""
+        super().__init__(item, menu_key, coordinator, config_entry, group_names)
+        self._update_from_item(item)
+
+    def _update_from_item(self, item: dict[str, Any]) -> None:
+        params = item.get("params", {})
+        points = sorted_curve_points(item)
+        self._attr_native_value = ";".join(str(p.get("value", 0)) for p in points)
+        self._attr_extra_state_attributes = {
+            "outdoor_temperatures": [p.get("position") for p in points],
+            "set_temperatures": [p.get("value") for p in points],
+            "default_temperatures": [p.get("default") for p in points],
+            "min": params.get("min"),
+            "max": params.get("max"),
+        }

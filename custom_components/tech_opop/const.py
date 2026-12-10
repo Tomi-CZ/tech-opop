@@ -113,6 +113,7 @@ MENU_ITEM_TYPE_ON_OFF = 10
 MENU_ITEM_TYPE_CHOICE = {11, 111, 112}
 MENU_ITEM_TYPE_DIALOGUE = 20
 MENU_ITEM_TYPE_UNIVERSAL_VALUE = 106
+MENU_ITEM_TYPE_HEATING_CURVE = 30
 
 # Value format types for menu number items
 VALUE_FORMAT_TENTH = 2
@@ -123,8 +124,9 @@ OPOP_DEFAULT_ENABLED_TILES: Final = frozenset({
 })
 
 # Menu item IDs enabled by default
-# 252 = Zasobnik naplneny (button), 2089 = Zadana pokojova teplota (number)
-OPOP_DEFAULT_ENABLED_MENU_IDS: Final = frozenset({252, 2089})
+# 252 = Zasobnik naplneny (button), 2089 = Zadana pokojova teplota (number),
+# 3646 = Hmotnost paliva (number, g), 2217 = Topna krivka vestaveneho ventilu 1 (text)
+OPOP_DEFAULT_ENABLED_MENU_IDS: Final = frozenset({252, 2089, 3646, 2217})
 
 # Firing switch dialogue item IDs
 OPOP_FIRING_SWITCH_ON_ID: Final = 250   # Roztapeni

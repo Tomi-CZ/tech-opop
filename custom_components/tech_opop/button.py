@@ -16,9 +16,10 @@ from .const import (
     CONTROLLER,
     DOMAIN,
     MENU_ITEM_TYPE_DIALOGUE,
+    MENU_ITEM_TYPE_HEATING_CURVE,
     UDID,
 )
-from .coordinator import TechCoordinator
+from .coordinator import TechCoordinator, sorted_curve_points
 from .menu_entity import MenuEntity, make_device_info
 from .tech import TechDuringChangeError
 
@@ -40,6 +41,11 @@ async def async_setup_entry(
         for key, item in menus.items()
         if item.get("type") == MENU_ITEM_TYPE_DIALOGUE
     ]
+    entities.extend(
+        HeatingCurveSendButton(item, key, coordinator, config_entry, group_names)
+        for key, item in menus.items()
+        if item.get("type") == MENU_ITEM_TYPE_HEATING_CURVE and item.get("access", False)
+    )
     entities.append(RefreshButtonEntity(coordinator, config_entry))
     async_add_entities(entities, True)
 
@@ -85,6 +91,51 @@ class MenuButtonEntity(MenuEntity, ButtonEntity):
         await self.coordinator.async_request_refresh()
 
 
+class HeatingCurveSendButton(MenuEntity, ButtonEntity):
+    """Send the edited heating curve points to the boiler in one request."""
+
+    _attr_translation_key = "send_heating_curve"
+
+    def __init__(
+        self,
+        item: dict[str, Any],
+        menu_key: str,
+        coordinator: TechCoordinator,
+        config_entry: ConfigEntry,
+        group_names: dict[tuple[str, int], str],
+    ) -> None:
+        super().__init__(item, menu_key, coordinator, config_entry, group_names)
+        self._attr_unique_id = f"{self._attr_unique_id}_send"
+        self._attr_translation_placeholders = {"curve": self._name}
+
+    @property
+    def name(self) -> str | None:
+        # Use the translated name, not the menu item label of the base class.
+        return super(MenuEntity, self).name
+
+    @property
+    def suggested_object_id(self) -> str | None:
+        return f"{super().suggested_object_id}_send"
+
+    @property
+    def entity_registry_enabled_default(self) -> bool:
+        return False
+
+    async def async_press(self) -> None:
+        """Send the curve: edited points replace the boiler values."""
+        item = self.coordinator.data.get("menus", {}).get(self._menu_key, {})
+        drafts = self.coordinator.curve_drafts.get(self._menu_key, {})
+        if not drafts:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="no_pending_curve"
+            )
+        values = [
+            drafts.get(i, int(point.get("value", 0)))
+            for i, point in enumerate(sorted_curve_points(item))
+        ]
+        await self.coordinator.async_write_heating_curve(self._menu_key, values)
+
+
 class RefreshButtonEntity(CoordinatorEntity, ButtonEntity):
     """A button that triggers an immediate coordinator data refresh."""
 
@@ -98,7 +149,7 @@ class RefreshButtonEntity(CoordinatorEntity, ButtonEntity):
         self._udid = udid
         self._config_entry = config_entry
         self._attr_unique_id = f"{udid}_refresh"
-        self._attr_device_info = make_device_info(udid, config_entry.title)
+        self._attr_device_info = make_device_info(config_entry)
 
     @property
     def suggested_object_id(self) -> str | None:

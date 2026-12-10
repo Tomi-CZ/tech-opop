@@ -29,7 +29,7 @@ class TileEntity(CoordinatorEntity, entity.Entity):
         self._model = device[CONF_PARAMS].get(CONF_DESCRIPTION)
         txt_id = device[CONF_PARAMS].get("txtId")
         self._name = assets.get_text(txt_id) if (txt_id or 0) > 0 else assets.get_text_by_type(device[CONF_TYPE])
-        self._attr_device_info = make_device_info(self._udid, config_entry.title)
+        self._attr_device_info = make_device_info(config_entry)
         self._state = self.get_state(device)
 
     @property

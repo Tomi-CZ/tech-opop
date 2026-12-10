@@ -101,4 +101,4 @@ class MenuSelectEntity(MenuEntity, SelectEntity):
                 translation_domain="tech_opop", translation_key="during_change"
             )
         self.coordinator.apply_menu_value(self._menu_key, value)
-        await self.coordinator.async_request_refresh()
+        self.coordinator.schedule_refresh()

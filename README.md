@@ -6,6 +6,8 @@
 
 Integrace Home Assistant pro kotle **OPOP Biopel** komunikující přes cloudové API [emodul.eu](https://emodul.eu).
 
+Tento repozitář je ořezaná verze původního projektu [tech-controllers](https://github.com/mariusz-ostoja-swierczynski/tech-controllers), omezená pouze na funkcionalitu potřebnou pro kotle OPOP Biopel.
+
 Vyvinuto a testováno na kotli **OPOP Biopel mini** s typem kontroléru **ST-581v9**. Může fungovat i s jinými modely kotlů řady OPOP Biopel - hlášení o funkčnosti vítána.
 
 ## Funkce
@@ -19,19 +21,20 @@ Vyvinuto a testováno na kotli **OPOP Biopel mini** s typem kontroléru **ST-581
 - Automatické odebrání entit tiles a menu položek, které kotel přestal hlásit (po cca hodině)
 - Obnovení přihlášení (reauth) přes UI při vypršení tokenu
 - Diagnostika ke stažení s maskovaným tokenem, ID účtu, udid a PINy
+- Topná křivka (ekvitermní regulace): senzor s aktuální křivkou, nastavení všech bodů najednou akcí `tech_opop.set_heating_curve`
 - Stabilní `entity_id` odvozené z ID dlaždice/menu a slugu názvu
 
 ## Požadavky
 
-- Home Assistant **2024.11.0** nebo novější (HACS nenabídne aktualizaci na starších verzích). Testováno na Home Assistant 2026.12.1.
+- Home Assistant **2024.11.0** nebo novější (Marketplace nenabídne aktualizaci na starších verzích). Testováno na Home Assistant 2026.12.1.
 
 ## Instalace
 
-### HACS (doporučeno)
+### Marketplace (doporučeno)
 
-1. Otevři HACS → **Integrace** → menu (tři tečky) → **Vlastní repozitáře**.
-2. Přidej `https://github.com/Tomi-CZ/tech-opop` jako typ **Integrace**.
-3. Vyhledej `Tech OPOP` a nainstaluj.
+1. Otevři **Nastavení → Marketplace** a přidej `https://github.com/Tomi-CZ/tech-opop` jako vlastní repozitář typu **Integrace**.
+2. Vyhledej `Tech OPOP` v Marketplace.
+3. Nainstaluj `Tech OPOP`.
 4. Restartuj Home Assistant.
 5. Jdi do **Nastavení → Integrace → Přidat integraci** a vyhledej `Tech OPOP`.
 6. Zadej uživatelské jméno a heslo pro [emodul.eu](https://emodul.eu).
@@ -67,6 +70,8 @@ Některé sekce menu kotle jsou chráněny PINem (servisní menu, kalibrace poda
 
 Integracja Home Assistant dla kotłów **OPOP Biopel** komunikująca przez chmurowe API [emodul.eu](https://emodul.eu).
 
+To repozytorium jest okrojoną wersją oryginalnego projektu [tech-controllers](https://github.com/mariusz-ostoja-swierczynski/tech-controllers), ograniczoną wyłącznie do funkcjonalności potrzebnej dla kotłów OPOP Biopel.
+
 Opracowana i przetestowana na kotle **OPOP Biopel mini** z typem sterownika **ST-581v9**. Może działać również z innymi modelami kotłów serii OPOP Biopel - zgłoszenia o działaniu są mile widziane.
 
 ## Funkcje
@@ -76,15 +81,16 @@ Opracowana i przetestowana na kotle **OPOP Biopel mini** z typem sterownika **ST
 - Encje Climate reprezentujące strefy grzewcze
 - Encje menu (przyciski, liczby, wybory, przełączniki) dla parametrów kotła
 - Obsługa sekcji menu chronionych PIN-em (menu serwisowe, kalibracja podajnika) przez options flow
+- Krzywa grzewcza (regulacja pogodowa): czujnik z aktualną krzywą, ustawienie wszystkich punktów naraz akcją `tech_opop.set_heating_curve`
 - Stabilne `entity_id` oparte na ID kafelka/menu i slugu nazwy
 
 ## Instalacja
 
-### HACS (zalecane)
+### Marketplace (zalecane)
 
-1. Otwórz HACS → **Integracje** → menu (trzy kropki) → **Niestandardowe repozytoria**.
-2. Dodaj `https://github.com/Tomi-CZ/tech-opop` jako typ **Integracja**.
-3. Wyszukaj `Tech OPOP` i zainstaluj.
+1. Otwórz **Ustawienia → Marketplace** i dodaj `https://github.com/Tomi-CZ/tech-opop` jako własne repozytorium typu **Integracja**.
+2. Wyszukaj `Tech OPOP` w Marketplace.
+3. Zainstaluj `Tech OPOP`.
 4. Uruchom ponownie Home Assistant.
 5. Przejdź do **Ustawienia → Integracje → Dodaj integrację** i wyszukaj `Tech OPOP`.
 6. Wprowadź nazwę użytkownika i hasło do [emodul.eu](https://emodul.eu).
@@ -120,6 +126,8 @@ Niektóre sekcje menu kotła są chronione PINem (menu serwisowe, kalibracja pod
 
 Home Assistant integration for **OPOP Biopel** pellet boilers, communicating via the [emodul.eu](https://emodul.eu) cloud API.
 
+This repository is a trimmed-down version of the original [tech-controllers](https://github.com/mariusz-ostoja-swierczynski/tech-controllers) project, reduced to only the functionality needed for OPOP Biopel boilers.
+
 Developed and tested on **OPOP Biopel mini** with controller type **ST-581v9**. May work with other OPOP Biopel boiler models - feedback welcome.
 
 ## Features
@@ -129,15 +137,16 @@ Developed and tested on **OPOP Biopel mini** with controller type **ST-581v9**. 
 - Climate entities representing heating zones
 - Menu entities (buttons, numbers, selects, switches) for boiler parameters
 - Support for PIN-protected menu sections (service menu, feeder calibration) via options flow
+- Heating curve (weather-compensated control): a sensor with the current curve, all points set at once with the `tech_opop.set_heating_curve` action
 - Stable `entity_id` based on tile/menu ID and name slug
 
 ## Installation
 
-### HACS (recommended)
+### Marketplace (recommended)
 
-1. Open HACS → **Integrations** → menu (three dots) → **Custom repositories**.
-2. Add `https://github.com/Tomi-CZ/tech-opop` as type **Integration**.
-3. Search for `Tech OPOP` and install.
+1. Open **Settings → Marketplace** and add `https://github.com/Tomi-CZ/tech-opop` as a custom repository of type **Integration**.
+2. Search for `Tech OPOP` in the Marketplace.
+3. Install `Tech OPOP`.
 4. Restart Home Assistant.
 5. Go to **Settings → Integrations → Add Integration** and search for `Tech OPOP`.
 6. Enter your [emodul.eu](https://emodul.eu) username and password.

@@ -13,13 +13,30 @@ from .const import CONTROLLER, DOMAIN, MANUFACTURER, OPOP_DEFAULT_ENABLED_MENU_I
 from .coordinator import TechCoordinator
 
 
-def make_device_info(udid: str, title: str) -> DeviceInfo:
-    """Build a DeviceInfo dict for the given controller."""
+def make_device_info(config_entry: ConfigEntry) -> DeviceInfo:
+    """Build a DeviceInfo for the controller of the given config entry.
+
+    The controller descriptor reported by the API (for example
+    ``OPOP: ST-581v9 Premium 1.6.1 P01 (v.2.5.1)``) is split into the model and
+    the firmware shown on the device page.
+    """
+    controller = config_entry.data[CONTROLLER]
+    model, sw_version = _split_descriptor(str(controller.get("version", "")).strip())
     return DeviceInfo(
-        identifiers={(DOMAIN, udid)},
-        name=title,
+        identifiers={(DOMAIN, controller[UDID])},
+        name=config_entry.title,
         manufacturer=MANUFACTURER,
+        model=model,
+        sw_version=sw_version or None,
     )
+
+
+def _split_descriptor(descriptor: str) -> tuple[str | None, str]:
+    """Split ``<model> (<firmware>)``; without the parenthesis it is all firmware."""
+    model, separator, tail = descriptor.rpartition(" (")
+    if not separator or not tail.endswith(")"):
+        return None, descriptor
+    return model.strip() or None, tail[:-1].strip()
 
 
 class MenuEntity(CoordinatorEntity):
@@ -44,7 +61,7 @@ class MenuEntity(CoordinatorEntity):
         self._menu_type = item["menuType"]
         self._attr_unique_id = f"{self._udid}_menu_{menu_key}"
         self._name = assets.menu_entity_name(item, group_names)
-        self._attr_device_info = make_device_info(self._udid, config_entry.title)
+        self._attr_device_info = make_device_info(config_entry)
 
     @property
     def suggested_object_id(self) -> str | None:

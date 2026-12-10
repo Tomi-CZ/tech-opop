@@ -39,6 +39,9 @@
   "exceptions": {
     "during_change": {
       "message": "Parameter sa práve aktualizuje, skús to znova o chvíľu."
+    },
+    "no_pending_curve": {
+      "message": "Žiadne upravené hodnoty vykurovacej krivky na odoslanie."
     }
   },
   "entity": {
@@ -74,6 +77,9 @@
     "button": {
       "refresh": {
         "name": "Obnoviť dáta"
+      },
+      "send_heating_curve": {
+        "name": "Odoslať {curve}"
       }
     },
     "switch": {
@@ -107,5 +113,29 @@
       }
     }
   },
-  "title": "Tech OPOP"
+  "title": "Tech OPOP",
+  "services": {
+    "set_heating_curve": {
+      "name": "Nastaviť vykurovaciu krivku",
+      "description": "Nastaví všetky štyri body vykurovacej krivky naraz. Ako cieľ vyber ľubovoľnú entitu bodu krivky.",
+      "fields": {
+        "temp_m20": {
+          "name": "Zadaná teplota pri vonkajšej -20 °C",
+          "description": "Zadaná teplota pri vonkajšej -20 °C"
+        },
+        "temp_m10": {
+          "name": "Zadaná teplota pri vonkajšej -10 °C",
+          "description": "Zadaná teplota pri vonkajšej -10 °C"
+        },
+        "temp_0": {
+          "name": "Zadaná teplota pri vonkajšej 0 °C",
+          "description": "Zadaná teplota pri vonkajšej 0 °C"
+        },
+        "temp_p10": {
+          "name": "Zadaná teplota pri vonkajšej +10 °C",
+          "description": "Zadaná teplota pri vonkajšej +10 °C"
+        }
+      }
+    }
+  }
 }

@@ -39,6 +39,9 @@
   "exceptions": {
     "during_change": {
       "message": "Parametr jest właśnie aktualizowany przez kocioł, spróbuj ponownie za chwilę."
+    },
+    "no_pending_curve": {
+      "message": "Brak zmienionych wartości krzywej grzewczej do wysłania."
     }
   },
   "entity": {
@@ -74,6 +77,9 @@
     "button": {
       "refresh": {
         "name": "Odśwież dane"
+      },
+      "send_heating_curve": {
+        "name": "Wyślij {curve}"
       }
     },
     "switch": {
@@ -107,5 +113,29 @@
       }
     }
   },
-  "title": "Tech OPOP"
+  "title": "Tech OPOP",
+  "services": {
+    "set_heating_curve": {
+      "name": "Ustaw krzywą grzewczą",
+      "description": "Ustawia wszystkie cztery punkty krzywej grzewczej naraz. Jako cel wybierz dowolną encję punktu krzywej.",
+      "fields": {
+        "temp_m20": {
+          "name": "Temperatura zadana przy -20 °C na zewnątrz",
+          "description": "Temperatura zadana przy -20 °C na zewnątrz"
+        },
+        "temp_m10": {
+          "name": "Temperatura zadana przy -10 °C na zewnątrz",
+          "description": "Temperatura zadana przy -10 °C na zewnątrz"
+        },
+        "temp_0": {
+          "name": "Temperatura zadana przy 0 °C na zewnątrz",
+          "description": "Temperatura zadana przy 0 °C na zewnątrz"
+        },
+        "temp_p10": {
+          "name": "Temperatura zadana przy +10 °C na zewnątrz",
+          "description": "Temperatura zadana przy +10 °C na zewnątrz"
+        }
+      }
+    }
+  }
 }

@@ -110,7 +110,7 @@ class FiringSwitchEntity(CoordinatorEntity, SwitchEntity):
         self._off_dialogue_type = item_off.get("params", {}).get("type", 1)
         self._unique_id = f"{self._udid}_firing_switch"
         self._attr_translation_key = "firing_switch"
-        self._attr_device_info = make_device_info(self._udid, config_entry.title)
+        self._attr_device_info = make_device_info(config_entry)
         self._update_from_menus(item_on, item_off)
 
     @property

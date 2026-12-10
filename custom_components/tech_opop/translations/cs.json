@@ -39,6 +39,9 @@
   "exceptions": {
     "during_change": {
       "message": "Parametr se právě aktualizuje, zkus to znovu za chvíli."
+    },
+    "no_pending_curve": {
+      "message": "Žádné upravené hodnoty topné křivky k odeslání."
     }
   },
   "entity": {
@@ -74,6 +77,9 @@
     "button": {
       "refresh": {
         "name": "Obnovit data"
+      },
+      "send_heating_curve": {
+        "name": "Odeslat {curve}"
       }
     },
     "switch": {
@@ -107,5 +113,29 @@
       }
     }
   },
-  "title": "Tech OPOP"
+  "title": "Tech OPOP",
+  "services": {
+    "set_heating_curve": {
+      "name": "Nastavit topnou křivku",
+      "description": "Nastaví všechny čtyři body topné křivky najednou. Jako cíl vyber libovolnou entitu bodu křivky.",
+      "fields": {
+        "temp_m20": {
+          "name": "Zadaná teplota při venkovní -20 °C",
+          "description": "Zadaná teplota při venkovní -20 °C"
+        },
+        "temp_m10": {
+          "name": "Zadaná teplota při venkovní -10 °C",
+          "description": "Zadaná teplota při venkovní -10 °C"
+        },
+        "temp_0": {
+          "name": "Zadaná teplota při venkovní 0 °C",
+          "description": "Zadaná teplota při venkovní 0 °C"
+        },
+        "temp_p10": {
+          "name": "Zadaná teplota při venkovní +10 °C",
+          "description": "Zadaná teplota při venkovní +10 °C"
+        }
+      }
+    }
+  }
 }

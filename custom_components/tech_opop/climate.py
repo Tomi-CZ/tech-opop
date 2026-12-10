@@ -90,7 +90,7 @@ class OPOPBoilerClimate(ClimateEntity, CoordinatorEntity):
 
     @property
     def device_info(self) -> DeviceInfo | None:
-        return make_device_info(self._udid, self._config_entry.title)
+        return make_device_info(self._config_entry)
 
     @property
     def hvac_mode(self) -> HVACMode:
